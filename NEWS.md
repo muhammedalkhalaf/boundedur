@@ -1,3 +1,7 @@
+# boundedur 1.0.4
+
+* `seed` no longer changes the state of the random number generator of the session. Statistics and p-values are identical to version 1.0.3.
+
 # boundedur 1.0.3
 
 * Bug fix: the bound parameters were computed with the sample mean in place of the initial observation X_0. Cavaliere and Xu (2014, eq. 4.10 and Remark 4.1) use X_0 and show that the mean makes the estimators inconsistent.

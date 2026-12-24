@@ -32,7 +32,8 @@
 #'   computation. Default is 499.
 #' @param nstep Integer or \code{NULL}. Number of discretization steps for
 #'   Brownian motion simulation. If \code{NULL}, uses sample size T.
-#' @param seed Integer or \code{NULL}. Random seed for reproducibility.
+#' @param seed Integer or \code{NULL}. Random seed for reproducibility. The state of the random
+#'   number generator is restored afterwards.
 #'
 #' @return An object of class \code{"boundedur"} containing:
 #'   \item{statistics}{Named vector of test statistics}
@@ -162,6 +163,12 @@ boundedur <- function(y, lbound, ubound = Inf,
   
   # Set seed if specified
   if (!is.null(seed)) {
+    if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+      old_seed <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+      on.exit(assign(".Random.seed", old_seed, envir = globalenv()), add = TRUE)
+    } else {
+      on.exit(rm(".Random.seed", envir = globalenv()), add = TRUE)
+    }
     set.seed(seed)
   }
   

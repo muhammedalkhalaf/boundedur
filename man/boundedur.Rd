@@ -54,7 +54,8 @@ computation. Default is 499.}
 \item{nstep}{Integer or \code{NULL}. Number of discretization steps for
 Brownian motion simulation. If \code{NULL}, uses sample size T.}
 
-\item{seed}{Integer or \code{NULL}. Random seed for reproducibility.}
+\item{seed}{Integer or \code{NULL}. Random seed for reproducibility. The state of the random
+number generator is restored afterwards.}
 }
 \value{
 An object of class \code{"boundedur"} containing:
